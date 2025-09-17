@@ -52,7 +52,6 @@
             <input
                 type="time"
                 id="startTime"
-                value="08:00"
                 oninput="calculateDischargePlan()"
                 class="shadow-sm appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 ease-in-out"
             >
@@ -196,7 +195,7 @@
         <div id="result" class="mt-8 p-5 bg-blue-50 text-blue-800 rounded-lg border border-blue-200 text-center text-lg hidden">
             <p class="mb-2">Temps total de déchargement : <span id="total-discharge-time" class="font-bold"></span></p>
             <p class="mb-4">Heure de fin estimée totale : <span id="estimated-end-time" class="font-bold"></span></p>
-            
+
             <div id="reservoir-end-times" class="text-left mt-4 border-t border-blue-200 pt-4">
                 <h3 class="font-bold text-blue-700 mb-2 text-center text-xl">Heures de fin par étape :</h3>
             </div>
@@ -227,7 +226,7 @@
             const hours = today.getHours().toString().padStart(2, '0');
             const minutes = today.getMinutes().toString().padStart(2, '0');
             document.getElementById('startTime').value = `${hours}:${minutes}`;
-            
+
             calculateDischargePlan();
         };
 
@@ -244,11 +243,11 @@
             const cowDurationMinutes = parseFloat(document.getElementById('cowDurationMinutes').value);
             const strippingFlowRatePercentage = parseFloat(document.getElementById('strippingFlowRatePercentage').value);
             const finalSlowdownRatePercentage = parseFloat(document.getElementById('finalSlowdownRatePercentage').value);
-            
+
             const reservoirVolumes = reservoirVolumesStr.split(',')
                                                      .map(vol => parseFloat(vol.trim()))
                                                      .filter(vol => !isNaN(vol) && vol > 0);
-            
+
             const totalInitialVolume = reservoirVolumes.reduce((sum, vol) => sum + vol, 0);
 
             // Validation des entrées
@@ -273,19 +272,16 @@
                 return;
             }
 
-            let currentCalculatedTime;
-            if (!startDateStr || !startTimeStr) {
-                currentCalculatedTime = dayjs();
-            } else {
-                currentCalculatedTime = dayjs(`${startDateStr} ${startTimeStr}`, 'YYYY-MM-DD HH:mm');
-            }
+            const datePart = startDateStr || dayjs().format('YYYY-MM-DD');
+            const timePart = startTimeStr || dayjs().format('HH:mm');
+            let currentCalculatedTime = dayjs(`${datePart} ${timePart}`, 'YYYY-MM-DD HH:mm');
 
             let totalDischargeHours = 0;
             const reservoirEndTimes = [];
-            
+
             let tempDischargedVolume = dischargedVolume;
             let volumesToProcess = [];
-            
+
             for (let i = 0; i < reservoirVolumes.length; i++) {
                 if (tempDischargedVolume >= reservoirVolumes[i]) {
                     tempDischargedVolume -= reservoirVolumes[i];
@@ -298,7 +294,7 @@
             if (volumesToProcess.length === 0 && dischargedVolume < totalInitialVolume) {
                 volumesToProcess.push(totalInitialVolume - dischargedVolume);
             }
-            
+
             const finalSlowdownRate = mainFlowRate * (finalSlowdownRatePercentage / 100);
             const finalSlowdownDurationMinutes = 5;
             const finalSlowdownVolume = (finalSlowdownRate / 60) * finalSlowdownDurationMinutes;
@@ -326,7 +322,7 @@
 
                 // 2. Gère le ralentissement final de 5 minutes
                 let volumeAfterFinalSlowdown = volumeAfterLimitedFlow;
-                if (volumeAfterLimitedFlow > finalSlowdownVolume && finalSlowdownRatePercentage > 0) {
+                if (volumeAfterFinalSlowdown > finalSlowdownVolume && finalSlowdownRatePercentage > 0) {
                     timeForReservoir += (volumeAfterFinalSlowdown - finalSlowdownVolume) / mainFlowRate;
                     timeForReservoir += finalSlowdownDurationMinutes / 60;
                     volumeAfterFinalSlowdown = 0; //tout le volume a été géré
@@ -338,18 +334,18 @@
                         timeForReservoir += volumeAfterFinalSlowdown / mainFlowRate;
                     }
                 }
-                
+
                 // 3. Gère le stripping et le COW pour le dernier réservoir
                 if (i === volumesToProcess.length - 1) {
                     const strippingTimeHours = (strippingDurationMinutes / 60);
                     const cowTimeHours = (cowDurationMinutes / 60);
-                    
+
                     timeForReservoir += strippingTimeHours + cowTimeHours;
                 }
-                
+
                 totalDischargeHours += timeForReservoir;
                 currentCalculatedTime = currentCalculatedTime.add(timeForReservoir, 'hour');
-                
+
                 if (i === volumesToProcess.length - 1) {
                     reservoirEndTimes.push(`Fin de la décharge (incluant stripping & COW): ${currentCalculatedTime.format('DD/MM/YYYY HH:mm')}`);
                 } else {
