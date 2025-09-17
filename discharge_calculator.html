@@ -33,158 +33,99 @@
     </style>
 </head>
 <body class="bg-slate-900 flex items-center justify-center min-h-screen p-4">
-    <div class="bg-slate-800 p-8 rounded-lg border border-slate-700 w-full max-w-lg">
+    <div class="bg-slate-800 p-8 rounded-lg border border-slate-700 w-full max-w-7xl">
         <h1 class="text-3xl font-bold text-center text-amber-500 mb-6">Calculateur de temps de déchargement</h1>
         <p class="text-center text-slate-400 mb-8">Entrez les informations ci-dessous pour planifier votre déchargement.</p>
 
-        <div class="mb-5">
-            <label for="startDate" class="block text-slate-300 text-sm font-semibold mb-2">Date de début du déchargement</label>
-            <input
-                type="date"
-                id="startDate"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-x-8">
+            <!-- Columna de Entradas 1 -->
+            <div>
+                <div class="mb-5">
+                    <label for="startDate" class="block text-slate-300 text-sm font-semibold mb-2">Date de début du déchargement</label>
+                    <input type="date" id="startDate" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                </div>
 
-        <div class="mb-5">
-            <label for="startTime" class="block text-slate-300 text-sm font-semibold mb-2">Heure de début du déchargement</label>
-            <input
-                type="time"
-                id="startTime"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-        </div>
+                <div class="mb-5">
+                    <label for="startTime" class="block text-slate-300 text-sm font-semibold mb-2">Heure de début du déchargement</label>
+                    <input type="time" id="startTime" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                </div>
 
-        <div class="mb-5">
-            <label for="reservoirVolumes" class="block text-slate-300 text-sm font-semibold mb-2">Volumes des réservoirs (en m³, séparés par des virgules)</label>
-            <input
-                type="text"
-                id="reservoirVolumes"
-                placeholder="Ex: 5000, 3000, 7000"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-            <p class="text-xs text-slate-500 mt-1">Entrez les volumes pour chaque réservoir, séparés par une virgule.</p>
-        </div>
+                <div class="mb-5">
+                    <label for="reservoirVolumes" class="block text-slate-300 text-sm font-semibold mb-2">Volumes des réservoirs (en m³, séparés par des virgules)</label>
+                    <input type="text" id="reservoirVolumes" placeholder="Ex: 5000, 3000, 7000" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                    <p class="text-xs text-slate-500 mt-1">Entrez les volumes pour chaque réservoir, séparés par une virgule.</p>
+                </div>
 
-        <div class="mb-5">
-            <label for="dischargedVolume" class="block text-slate-300 text-sm font-semibold mb-2">Quantité déjà déchargée (en m³)</label>
-            <input
-                type="number"
-                id="dischargedVolume"
-                value="0"
-                min="0"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-            <p class="text-xs text-slate-500 mt-1">Volume total déjà déchargé avant le début du calcul.</p>
-        </div>
+                <div class="mb-5">
+                    <label for="dischargedVolume" class="block text-slate-300 text-sm font-semibold mb-2">Quantité déjà déchargée (en m³)</label>
+                    <input type="number" id="dischargedVolume" value="0" min="0" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                    <p class="text-xs text-slate-500 mt-1">Volume total déjà déchargé avant le début du calcul.</p>
+                </div>
 
-        <div class="mb-5">
-            <label for="flowRate" class="block text-slate-300 text-sm font-semibold mb-2">Débit de la pompe (en m³/h)</label>
-            <input
-                type="number"
-                id="flowRate"
-                placeholder="Ex: 250"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-        </div>
+                <div class="mb-5">
+                    <label for="flowRate" class="block text-slate-300 text-sm font-semibold mb-2">Débit de la pompe (en m³/h)</label>
+                    <input type="number" id="flowRate" placeholder="Ex: 250" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                </div>
 
-        <div class="mb-5">
-            <label for="waitingTimeMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Temps d'attente entre les réservoirs (en minutes)</label>
-            <input
-                type="number"
-                id="waitingTimeMinutes"
-                value="0"
-                min="0"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-        </div>
+                <div class="mb-5">
+                    <label for="waitingTimeMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Temps d'attente entre les réservoirs (en minutes)</label>
+                    <input type="number" id="waitingTimeMinutes" value="0" min="0" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                </div>
+            </div>
 
-        <div class="mb-5">
-            <label for="limitedInitialFlowRate" class="block text-slate-300 text-sm font-semibold mb-2">Débit initial limité (en m³/h, facultatif)</label>
-            <input
-                type="number"
-                id="limitedInitialFlowRate"
-                placeholder="Ex: 3500 (laisse vide pour pas de limite)"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-            <p class="text-xs text-slate-500 mt-1">Ce débit sera utilisé pendant la durée spécifiée au début de chaque réservoir.</p>
-        </div>
+            <!-- Columna de Entradas 2 -->
+            <div class="flex flex-col">
+                <div class="flex-grow">
+                    <div class="mb-5">
+                        <label for="limitedInitialFlowRate" class="block text-slate-300 text-sm font-semibold mb-2">Débit initial limité (en m³/h, facultatif)</label>
+                        <input type="number" id="limitedInitialFlowRate" placeholder="Ex: 3500 (laisse vide pour pas de limite)" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                        <p class="text-xs text-slate-500 mt-1">Ce débit sera utilisé pendant la durée spécifiée au début de chaque réservoir.</p>
+                    </div>
 
-        <div class="mb-7">
-            <label for="limitedFlowDurationMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Durée du débit limité (en minutes, 0 pour désactiver)</label>
-            <input
-                type="number"
-                id="limitedFlowDurationMinutes"
-                value="0"
-                min="0"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-            <p class="text-xs text-slate-500 mt-1">Durée pendant laquelle le débit initial limité s'applique pour chaque réservoir.</p>
-        </div>
+                    <div class="mb-7">
+                        <label for="limitedFlowDurationMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Durée du débit limité (en minutes, 0 pour désactiver)</label>
+                        <input type="number" id="limitedFlowDurationMinutes" value="0" min="0" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                        <p class="text-xs text-slate-500 mt-1">Durée pendant laquelle le débit initial limité s'applique pour chaque réservoir.</p>
+                    </div>
 
-        <div class="mb-5">
-            <label for="strippingDurationMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Durée du Stripping / COW (en minutes)</label>
-            <input
-                type="number"
-                id="strippingDurationMinutes"
-                value="0"
-                min="0"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-            <p class="text-xs text-slate-500 mt-1">Temps supplémentaire pour la phase de Stripping / COW à la fin du déchargement.</p>
-        </div>
+                    <div class="mb-5">
+                        <label for="strippingDurationMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Durée du Stripping / COW (en minutes)</label>
+                        <input type="number" id="strippingDurationMinutes" value="0" min="0" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                        <p class="text-xs text-slate-500 mt-1">Temps supplémentaire pour la phase de Stripping / COW à la fin du déchargement.</p>
+                    </div>
 
-        <div class="mb-7">
-            <label for="strippingFlowRatePercentage" class="block text-slate-300 text-sm font-semibold mb-2">Débit de Stripping / COW (en % du débit principal)</label>
-            <input
-                type="number"
-                id="strippingFlowRatePercentage"
-                value="50"
-                min="0"
-                max="100"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-            <p class="text-xs text-slate-500 mt-1">Débit utilisé pendant la phase de Stripping / COW.</p>
-        </div>
+                    <div class="mb-7">
+                        <label for="strippingFlowRatePercentage" class="block text-slate-300 text-sm font-semibold mb-2">Débit de Stripping / COW (en % du débit principal)</label>
+                        <input type="number" id="strippingFlowRatePercentage" value="50" min="0" max="100" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                        <p class="text-xs text-slate-500 mt-1">Débit utilisé pendant la phase de Stripping / COW.</p>
+                    </div>
 
-        <div class="mb-7">
-            <label for="finalSlowdownRatePercentage" class="block text-slate-300 text-sm font-semibold mb-2">Ralentissement final (en % du débit principal)</label>
-            <input
-                type="number"
-                id="finalSlowdownRatePercentage"
-                value="50"
-                min="0"
-                max="100"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-            <p class="text-xs text-slate-500 mt-1">Débit utilisé pendant les 5 dernières minutes de chaque réservoir.</p>
-        </div>
+                    <div class="mb-7">
+                        <label for="finalSlowdownRatePercentage" class="block text-slate-300 text-sm font-semibold mb-2">Ralentissement final (en % du débit principal)</label>
+                        <input type="number" id="finalSlowdownRatePercentage" value="50" min="0" max="100" oninput="calculateDischargePlan()" class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out">
+                        <p class="text-xs text-slate-500 mt-1">Débit utilisé pendant les 5 dernières minutes de chaque réservoir.</p>
+                    </div>
+                </div>
+                <button
+                    onclick="calculateDischargePlan()"
+                    class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-md focus:outline-none focus:shadow-outline transition duration-200 ease-in-out transform hover:scale-105 mt-auto"
+                >
+                    Calculer le plan de déchargement
+                </button>
+            </div>
 
+            <!-- Columna de Resultados -->
+            <div>
+                <div id="result" class="mt-8 md:mt-0 p-5 bg-slate-700 text-slate-200 rounded-lg border border-slate-600 text-center text-lg h-full">
+                    <h3 class="font-bold text-amber-500 mb-4 text-xl">Résultats</h3>
+                    <p class="mb-2">Temps total de déchargement : <span id="total-discharge-time" class="font-bold">--</span></p>
+                    <p class="mb-4">Heure de fin estimée totale : <span id="estimated-end-time" class="font-bold">--</span></p>
 
-        <button
-            onclick="calculateDischargePlan()"
-            class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-md focus:outline-none focus:shadow-outline transition duration-200 ease-in-out transform hover:scale-105"
-        >
-            Calculer le plan de déchargement
-        </button>
-
-        <div id="result" class="mt-8 p-5 bg-slate-700 text-slate-200 rounded-lg border border-slate-600 text-center text-lg hidden">
-            <p class="mb-2">Temps total de déchargement : <span id="total-discharge-time" class="font-bold"></span></p>
-            <p class="mb-4">Heure de fin estimée totale : <span id="estimated-end-time" class="font-bold"></span></p>
-
-            <div id="reservoir-end-times" class="text-left mt-4 border-t border-slate-600 pt-4">
-                <h3 class="font-bold text-amber-500 mb-2 text-center text-xl">Heures de fin par étape :</h3>
+                    <div id="reservoir-end-times" class="text-left mt-4 border-t border-slate-600 pt-4">
+                        <h3 class="font-bold text-amber-500 mb-2 text-center text-xl">Heures de fin par étape :</h3>
+                        <p class="text-slate-400 text-sm text-center">Les détails apparaîtront ici.</p>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -234,7 +175,14 @@
             const isValid = inputs.every(input => !isNaN(input.value) && input.value >= input.min);
 
             if (!isValid || reservoirVolumes.length === 0) {
-                document.getElementById('result').classList.add('hidden');
+                // Instead of hiding, reset to placeholder state
+                document.getElementById('total-discharge-time').innerText = '--';
+                document.getElementById('estimated-end-time').innerText = '--';
+                const reservoirEndTimesDiv = document.getElementById('reservoir-end-times');
+                reservoirEndTimesDiv.innerHTML = `
+                    <h3 class="font-bold text-amber-500 mb-2 text-center text-xl">Heures de fin par étape :</h3>
+                    <p class="text-slate-400 text-sm text-center">Les détails apparaîtront ici.</p>
+                `;
                 return;
             }
 
