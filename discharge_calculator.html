@@ -52,7 +52,6 @@
             <input
                 type="time"
                 id="startTime"
-                value="08:00"
                 oninput="calculateDischargePlan()"
                 class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
             >
@@ -217,20 +216,6 @@
     </div>
 
     <script>
-        window.onload = function() {
-            const today = new Date();
-            const year = today.getFullYear();
-            const month = (today.getMonth() + 1).toString().padStart(2, '0');
-            const day = today.getDate().toString().padStart(2, '0');
-            document.getElementById('startDate').value = `${year}-${month}-${day}`;
-
-            const hours = today.getHours().toString().padStart(2, '0');
-            const minutes = today.getMinutes().toString().padStart(2, '0');
-            document.getElementById('startTime').value = `${hours}:${minutes}`;
-
-            calculateDischargePlan();
-        };
-
         function calculateDischargePlan() {
             const startDateStr = document.getElementById('startDate').value;
             const startTimeStr = document.getElementById('startTime').value;
@@ -273,12 +258,21 @@
                 return;
             }
 
-            let currentCalculatedTime;
-            if (!startDateStr || !startTimeStr) {
-                currentCalculatedTime = dayjs();
+            let startDateTime;
+            if (startDateStr && startTimeStr) {
+                startDateTime = dayjs(`${startDateStr} ${startTimeStr}`, 'YYYY-MM-DD HH:mm');
             } else {
-                currentCalculatedTime = dayjs(`${startDateStr} ${startTimeStr}`, 'YYYY-MM-DD HH:mm');
+                startDateTime = dayjs(); // Default to now
+                if (startDateStr) { // user provided date
+                    const datePart = dayjs(startDateStr, 'YYYY-MM-DD');
+                    startDateTime = startDateTime.year(datePart.year()).month(datePart.month()).date(datePart.date());
+                }
+                if (startTimeStr) { // user provided time
+                    const timePart = dayjs(startTimeStr, 'HH:mm');
+                    startDateTime = startDateTime.hour(timePart.hour()).minute(timePart.minute()).second(0);
+                }
             }
+            let currentCalculatedTime = startDateTime;
 
             let totalDischargeHours = 0;
             const reservoirEndTimes = [];
