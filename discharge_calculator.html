@@ -131,7 +131,7 @@
         </div>
 
         <div class="mb-5">
-            <label for="strippingDurationMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Durée du stripping (en minutes)</label>
+            <label for="strippingDurationMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Durée du Stripping / COW (en minutes)</label>
             <input
                 type="number"
                 id="strippingDurationMinutes"
@@ -140,11 +140,11 @@
                 oninput="calculateDischargePlan()"
                 class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
             >
-            <p class="text-xs text-slate-500 mt-1">Temps supplémentaire pour la phase de stripping à la fin du déchargement.</p>
+            <p class="text-xs text-slate-500 mt-1">Temps supplémentaire pour la phase de Stripping / COW à la fin du déchargement.</p>
         </div>
 
         <div class="mb-7">
-            <label for="strippingFlowRatePercentage" class="block text-slate-300 text-sm font-semibold mb-2">Débit de stripping (en % du débit principal)</label>
+            <label for="strippingFlowRatePercentage" class="block text-slate-300 text-sm font-semibold mb-2">Débit de Stripping / COW (en % du débit principal)</label>
             <input
                 type="number"
                 id="strippingFlowRatePercentage"
@@ -154,20 +154,7 @@
                 oninput="calculateDischargePlan()"
                 class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
             >
-            <p class="text-xs text-slate-500 mt-1">Débit utilisé pendant la phase de stripping.</p>
-        </div>
-
-        <div class="mb-7">
-            <label for="cowDurationMinutes" class="block text-slate-300 text-sm font-semibold mb-2">Durée du Crude Oil Washing (en minutes)</label>
-            <input
-                type="number"
-                id="cowDurationMinutes"
-                value="0"
-                min="0"
-                oninput="calculateDischargePlan()"
-                class="appearance-none border border-slate-600 rounded-md w-full py-3 px-4 text-slate-200 bg-slate-700 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200 ease-in-out"
-            >
-            <p class="text-xs text-slate-500 mt-1">Temps supplémentaire pour la procédure de nettoyage par pétrole brut.</p>
+            <p class="text-xs text-slate-500 mt-1">Débit utilisé pendant la phase de Stripping / COW.</p>
         </div>
 
         <div class="mb-7">
@@ -226,7 +213,6 @@
             const limitedInitialFlowRateInput = document.getElementById('limitedInitialFlowRate').value;
             const limitedFlowDurationMinutes = parseFloat(document.getElementById('limitedFlowDurationMinutes').value);
             const strippingDurationMinutes = parseFloat(document.getElementById('strippingDurationMinutes').value);
-            const cowDurationMinutes = parseFloat(document.getElementById('cowDurationMinutes').value);
             const strippingFlowRatePercentage = parseFloat(document.getElementById('strippingFlowRatePercentage').value);
             const finalSlowdownRatePercentage = parseFloat(document.getElementById('finalSlowdownRatePercentage').value);
 
@@ -241,8 +227,7 @@
                 { value: mainFlowRate, min: 0, msg: 'Le débit de la pompe doit être un nombre positif.' },
                 { value: waitingTimeMinutes, min: 0, msg: "Le temps d'attente doit être non-négatif." },
                 { value: limitedFlowDurationMinutes, min: 0, msg: "La durée du débit limité doit être non-négative." },
-                { value: strippingDurationMinutes, min: 0, msg: "La durée du stripping doit être non-négative." },
-                { value: cowDurationMinutes, min: 0, msg: "La durée du COW doit être non-négative." },
+                { value: strippingDurationMinutes, min: 0, msg: "La durée du stripping/COW doit être non-négative." },
                 { value: dischargedVolume, min: 0, msg: "Le volume déchargé doit être non-négatif." }
             ];
 
@@ -336,16 +321,14 @@
                 // 3. Gère le stripping et le COW pour le dernier réservoir
                 if (i === volumesToProcess.length - 1) {
                     const strippingTimeHours = (strippingDurationMinutes / 60);
-                    const cowTimeHours = (cowDurationMinutes / 60);
-
-                    timeForReservoir += strippingTimeHours + cowTimeHours;
+                    timeForReservoir += strippingTimeHours;
                 }
 
                 totalDischargeHours += timeForReservoir;
                 currentCalculatedTime = currentCalculatedTime.add(timeForReservoir, 'hour');
 
                 if (i === volumesToProcess.length - 1) {
-                    reservoirEndTimes.push(`Fin de la décharge (incluant stripping & COW): ${currentCalculatedTime.format('DD/MM/YYYY HH:mm')}`);
+                    reservoirEndTimes.push(`Fin de la décharge (incluant Stripping / COW): ${currentCalculatedTime.format('DD/MM/YYYY HH:mm')}`);
                 } else {
                     reservoirEndTimes.push(`Réservoir ${volumesToProcess.indexOf(volumesToProcess[i]) + 1}: ${currentCalculatedTime.format('DD/MM/YYYY HH:mm')}`);
                 }
